@@ -1,0 +1,32 @@
+
+name: GitHub WIF Authentication Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  authenticate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Authenticate using WIF
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: terraform-wif-demo-sa@gowthampocacc.iam.gserviceaccount.com
+
+      - name: Verify authentication
+        uses: google-github-actions/setup-gcloud@v3
+
+      - name: Display authenticated account
+        run: |
+          gcloud auth list
+          gcloud projects describe gowthampocacc \
+            --format="value(projectId)"
