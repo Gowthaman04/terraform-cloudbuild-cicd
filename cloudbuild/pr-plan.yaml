@@ -25,10 +25,14 @@ steps:
     args:
       - -c
       - |
+        set -e
+
         terraform plan -input=false -no-color \
           -out=/workspace/tfplan
+
         terraform show -no-color /workspace/tfplan \
           > /workspace/plan.txt
+
 
   # 5. Post plan to GitHub PR
   - name: alpine:3.20
