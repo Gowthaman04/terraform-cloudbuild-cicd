@@ -31,5 +31,6 @@ resource "google_compute_instance" "vm" {
   labels = {
     environment = var.environment
     managed_by  = "terraform"
+    task        = "cicd-learning"
   }
 }
